@@ -29,7 +29,7 @@ use craft_window::system::{SystemWindows, WindowSystem};
 /// The settings folder name and display name the framework's dialogs and the window host use.
 const APP: AppInfo = AppInfo {
     id: "stencilcraft",
-    name: "StencilCraft",
+    name: "Decode Stencil",
     version: env!("CARGO_PKG_VERSION"),
 };
 

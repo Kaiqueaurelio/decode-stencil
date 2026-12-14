@@ -1428,7 +1428,7 @@ fn main() -> Result<(), String> {
     let app_title = if nightly {
         "StencilCraft Nightly"
     } else {
-        "StencilCraft"
+        "Decode Stencil"
     };
     let mut viewport = egui::ViewportBuilder::default()
         .with_inner_size([1120.0, 760.0])
@@ -4639,7 +4639,7 @@ impl StencilApp {
             TopMenuAction::NewFromTemplate => self.open_new_document(2),
             TopMenuAction::OpenDoc => {
                 if let Some(path) = rfd::FileDialog::new()
-                    .add_filter("StencilCraft", &[stencilcraft_doc::FORMAT_EXTENSION])
+                    .add_filter("Decode Stencil", &[stencilcraft_doc::FORMAT_EXTENSION])
                     .add_filter("Silhouette Studio", &["studio3", "studio"])
                     .pick_file()
                 {
@@ -4657,7 +4657,7 @@ impl StencilApp {
                 let pick = match &self.open_path {
                     Some(p) => Some(std::path::PathBuf::from(p)),
                     None => rfd::FileDialog::new()
-                        .add_filter("StencilCraft", &[stencilcraft_doc::FORMAT_EXTENSION])
+                        .add_filter("Decode Stencil", &[stencilcraft_doc::FORMAT_EXTENSION])
                         .set_file_name(format!(
                             "{}.{}",
                             self.doc_title,
@@ -4671,7 +4671,7 @@ impl StencilApp {
             }
             TopMenuAction::SaveAsDoc => {
                 if let Some(path) = rfd::FileDialog::new()
-                    .add_filter("StencilCraft", &[stencilcraft_doc::FORMAT_EXTENSION])
+                    .add_filter("Decode Stencil", &[stencilcraft_doc::FORMAT_EXTENSION])
                     .set_file_name(self.open_path.clone().unwrap_or_else(|| {
                         format!("untitled.{}", stencilcraft_doc::FORMAT_EXTENSION)
                     }))
@@ -5201,7 +5201,7 @@ impl StencilApp {
         let app_name = if launch_profile::current().is_nightly() {
             "StencilCraft Nightly"
         } else {
-            "StencilCraft"
+            "Decode Stencil"
         };
         let title_text = format!("{app_name} — {doc_name}");
 

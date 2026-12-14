@@ -40,7 +40,7 @@ pub(crate) fn about(parent: &mut egui::Ui, open: &mut bool) {
     if !*open {
         return;
     }
-    let shown = Dialog::new(crate::i18n::t("About StencilCraft"))
+    let shown = Dialog::new(crate::i18n::t("About Decode Stencil"))
         .id_salt("about-stencilcraft")
         .opened(Bind::bound(open))
         .buttons([FooterButton::new(
@@ -48,7 +48,7 @@ pub(crate) fn about(parent: &mut egui::Ui, open: &mut bool) {
             DialogRole::Cancel,
         )])
         .show(parent, |ui, _| {
-            ui.heading("StencilCraft");
+            ui.heading("Decode Stencil");
             ui.label(crate::build_flavor::VERSION);
             ui.heading(crate::i18n::t("Contributors"));
             show(ui, &crate::i18n::t("Contributor credits unavailable"));
