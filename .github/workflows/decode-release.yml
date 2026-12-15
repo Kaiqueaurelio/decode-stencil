@@ -1,0 +1,43 @@
+name: Decode Release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux-x86_64
+            bin: stencilcraft
+            out: decode-stencil
+          - os: windows-latest
+            target: windows-x64
+            bin: stencilcraft.exe
+            out: decode-stencil.exe
+          - os: macos-latest
+            target: macos-arm64
+            bin: stencilcraft
+            out: decode-stencil
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux deps
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libasound2-dev libudev-dev libdbus-1-dev libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        run: cargo build --release --locked -p stencilcraft
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist/decode-stencil
+          cp "target/release/${{ matrix.bin }}" "dist/decode-stencil/${{ matrix.out }}"
+          cp README.md LICENSE-APACHE LICENSE-MIT NOTICE dist/decode-stencil/ 2>/dev/null || true
+          cd dist && tar -czf "decode-stencil-${{ matrix.target }}.tar.gz" decode-stencil
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decode-stencil-${{ matrix.target }}
+          path: dist/decode-stencil-${{ matrix.target }}.tar.gz
