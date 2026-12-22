@@ -1,0 +1,25 @@
+name: Decode Publish
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run ID do Decode Release com os pacotes
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -R artifacts
+          gh release create v0.1.0-decode --repo ${{ github.repository }} --title "Decode Stencil v0.1.0-decode" --notes "Pacotes portáteis do Decode Stencil para Linux, Windows e macOS, mantidos pela Decode Analytics. Extraia e execute o binário decode-stencil. Código aberto; avisos de licença incluídos no pacote." artifacts/*/*.tar.gz
