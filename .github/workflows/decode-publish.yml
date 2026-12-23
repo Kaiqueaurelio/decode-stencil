@@ -22,4 +22,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ls -R artifacts
-          gh release create v0.1.0-decode --repo ${{ github.repository }} --title "Decode Stencil v0.1.0-decode" --notes "Pacotes portáteis do Decode Stencil para Linux, Windows e macOS, mantidos pela Decode Analytics. Extraia e execute o binário decode-stencil. Código aberto; avisos de licença incluídos no pacote." artifacts/*/*.tar.gz
+          mkdir -p artifacts/old
+          ls artifacts/*/*macos* >/dev/null 2>&1 || gh release download v0.1.0-decode --repo ${{ github.repository }} --pattern '*macos*' --dir artifacts/old || true
+          gh release create v0.1.1-decode --repo ${{ github.repository }} --title "Decode Stencil v0.1.1-decode" --notes "Pacotes portáteis do Decode Stencil para Linux, Windows e macOS, mantidos pela Decode Analytics. Extraia e execute o binário decode-stencil. Código aberto; avisos de licença incluídos no pacote." artifacts/*/*.tar.gz
